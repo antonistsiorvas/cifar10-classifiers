@@ -1,0 +1,2 @@
+experiment,name,model,n_features,n_train,kernel,C,gamma_factor,gamma,degree,coef0,tol,max_iter,hidden,loss,weight_decay,lr,batch_size,epochs,patience,train_acc,val_acc,test_acc,train_time_s,predict_time_s,test_predict_time_s,n_sv,n_sv_unique,converged,max_kkt_gap,best_epoch,epochs_run,device
+E1,E1_rbf_cat_dog,svm,3072,9000,rbf,1.0,1.0,0.005139630480322833,NA,NA,0.001,200000,NA,NA,NA,NA,NA,NA,NA,0.823,0.654,NA,2.4145214000018314,0.297184399998514,NA,7712,NA,True,0.0010013642659445487,NA,NA,cpu

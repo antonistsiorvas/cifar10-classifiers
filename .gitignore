@@ -22,3 +22,9 @@ assignment-1/results_smoke/
 Thumbs.db
 .vscode/
 .idea/
+
+# Assignment 2 smoke-test outputs
+assignment-2/results_smoke/
+assignment-2/results_smoke_old/
+# Assignment 2 SVM checkpoints (support vectors, several GB)
+assignment-2/results/runs/*/pairs/

@@ -1,0 +1,40 @@
+{
+  "config": {
+    "experiment": "E1",
+    "model": "svm",
+    "tol": 0.001,
+    "max_iter": 200000,
+    "name": "E1_rbf_cat_dog",
+    "kernel": "rbf",
+    "C": 1.0,
+    "gamma_factor": 1.0,
+    "pair": [
+      3,
+      5
+    ],
+    "n_features": 3072,
+    "gamma": 0.005139630480322833,
+    "n_train": 9000
+  },
+  "results": {
+    "train_acc": 0.823,
+    "val_acc": 0.654,
+    "train_time_s": 2.4145214000018314,
+    "kernel_time_s": 2.287551199988229,
+    "smo_time_s": 0.12697020001360215,
+    "predict_time_s": 0.297184399998514,
+    "n_sv": 7712,
+    "kkt_gap": 0.0010013642659445487,
+    "converged": true,
+    "svc_train_acc": 0.823,
+    "svc_val_acc": 0.654,
+    "svc_train_time_s": 125.57907809998142,
+    "svc_predict_time_s": 19.890169499994954,
+    "svc_n_sv": 7713,
+    "max_diff_f_train": 0.000871059900596105,
+    "max_diff_f_val": 0.0006172903089565196,
+    "agreement_train": 0.9997777777777778,
+    "agreement_val": 1.0,
+    "device": "cpu"
+  }
+}

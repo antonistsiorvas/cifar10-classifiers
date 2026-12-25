@@ -15,7 +15,7 @@ to neural networks such as MLPs and CNNs, and evaluates how well each one perfor
 |---|---|---|
 | [`interim/`](interim/) | Interim: 1-NN and 3-NN vs Nearest Class Centroid | 8 Nov 2026 |
 | [`assignment-1/`](assignment-1/) | Feedforward NN (MLP/CNN) trained with back-propagation | 22 Nov 2026 |
-| [`assignment-2/`](assignment-2/) | TBA | |
+| [`assignment-2/`](assignment-2/) | Support Vector Machine (from scratch, SMO) vs k-NN, NCC and a hinge-loss MLP | 28 Dec 2026 |
 | [`assignment-3/`](assignment-3/) | TBA | |
 | [`common/`](common/) | Code shared by all assignments (dataset loading) | |
 | `data/` | CIFAR-10 dataset (not in git, see [How to get the data](#how-to-get-the-data)) | |
