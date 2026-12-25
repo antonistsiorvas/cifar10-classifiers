@@ -129,9 +129,24 @@ training images; f(x) differs by at most 6.2e-4 (validation) and 8.7e-4 (train).
 is 1.0014e-3, so SMO converged. `SVC` was run with its default 200 MB kernel cache, smaller
 than this kernel matrix (324 MB in float32).
 
-### E2–E6
+### E2–E5
 
-Not run yet: they are run on Colab, and the tables are filled in from `results/summary.csv`.
+Not run yet: the tables are filled in from `results/summary.csv`.
+
+### E6: MLP with the hinge loss
+
+45,000 training images, run on a Colab GPU. The last column is the test accuracy of the same
+network with cross-entropy (E1 of [assignment 1](../assignment-1/README.md)).
+
+| Hidden units | Weight decay | Train | Validation | Test | Training time | Best epoch | Test, cross-entropy |
+|---|---|---|---|---|---|---|---|
+| 128 | 0 | 53.01% | 48.06% | 48.09% | 31.5 s | 33 | 45.64% |
+| 256 | 0 | 54.58% | 49.02% | 48.56% | 27.9 s | 29 | 49.22% |
+| **512** | 0 | 56.36% | **50.06%** | 49.70% | 30.1 s | 29 | 50.71% |
+| 1024 | 0 | 54.00% | 48.80% | 49.37% | 29.2 s | 21 | 50.86% |
+| 512 | 5e-4 | 50.09% | 46.54% | 47.62% | 31.1 s | 29 | – |
+
+The best width on validation is 512. Weight decay 5e-4 lowers its accuracy on all three sets.
 
 ### Baselines
 
