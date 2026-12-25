@@ -259,7 +259,7 @@ def load_pairs(model, config, pairs_dir):
 
 
 def run_svm(config, x_train, y_train, x_val, y_val, x_test, y_test, run_dir, summary_path):
-    # x_test is None for E2-E4: they are only used to choose the settings on validation
+    # The test accuracy is only reported: the settings are chosen on validation
     if "pair_settings" in config:
         # E5 per pair: every pair has its own C and kernel settings
         model = PerPairSVM(config["pair_settings"], config["tol"], config["max_iter"])
@@ -290,16 +290,15 @@ def run_svm(config, x_train, y_train, x_val, y_val, x_test, y_test, run_dir, sum
     train_pred = predict_in_batches(model, x_train)
     results["train_acc"] = float(np.mean(train_pred == y_train))
 
-    if x_test is not None:
-        start = time.perf_counter()
-        test_pred = predict_in_batches(model, x_test)
-        results["test_predict_time_s"] = time.perf_counter() - start
-        results.update(test_results(y_test, test_pred, run_dir))
+    start = time.perf_counter()
+    test_pred = predict_in_batches(model, x_test)
+    results["test_predict_time_s"] = time.perf_counter() - start
+    results.update(test_results(y_test, test_pred, run_dir))
     results["device"] = "cpu"
 
     config["n_train"] = len(y_train)
     save_run(config, results, run_dir, summary_path)
-    if x_test is None:
+    if config["experiment"] != "E5":
         # The E2-E4 models are not needed again; their support vectors take a lot of space
         shutil.rmtree(pairs_dir)
     return results

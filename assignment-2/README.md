@@ -24,8 +24,8 @@ hinge loss.
 
 - **Data:** the official 50,000 / 10,000 split. The 50,000 training images are split
   (stratified, seed 42) into **45,000 train / 5,000 validation**, with exactly the same indices
-  as in [assignment 1](../assignment-1/). Settings are chosen on validation only; the 10,000 test
-  images are used only for the final models (E5, E6).
+  as in [assignment 1](../assignment-1/). Settings are chosen on validation only; the accuracy on
+  the 10,000 test images is reported for every run of E2–E6 but never used to choose.
 - **Features:** the raw pixels / 255 (3,072 features, float32). No PCA: the E1 timing shows
   that training is fast enough on the raw pixels.
 - **gamma0** = 1 / (n_features × variance of the training features) = 5.140e-03, the
@@ -90,24 +90,25 @@ and its row in `results/summary.csv`.
 | E2 | Linear kernel, C in {0.01, 0.1, 1, 10} | 45,000 | 4 |
 | E3 | RBF kernel, C in {0.1, 1, 10, 100} × gamma in {1/4, 1, 4} × gamma0 | 45,000 | 12 |
 | E4 | Polynomial kernel, degree in {2, 3} × C in {0.1, 1, 10}, gamma = gamma0, r = 1 | 45,000 | 6 |
-| E5 | Two models per kernel, chosen from E2, E3, E4 with the one-standard-error rule and tested: (a) one setting for all 45 pairs, (b) every pair its own setting | 45,000 | 6 |
+| E5 | One model per kernel in which every pair has its own setting, chosen from E2, E3, E4 with the one-standard-error rule | 45,000 | 3 |
 | E6 | MLP with one hidden layer of 128, 256, 512, 1024 units and hinge loss; then the best width with weight decay 5e-4 | 45,000 | 5 |
-| | **Total** | | **34** |
+| | **Total** | | **31** |
 
-**The one-standard-error rule (E5).** Of the settings whose validation accuracy is within one
-standard error of the best one, E5 takes the simplest. The standard error is
+**The one-standard-error rule.** Of the settings whose validation accuracy is within one
+standard error of the best one, we take the simplest. The standard error is
 √(acc × (1 − acc) / n) of the best accuracy, with n the number of validation images. Simplest
 means a smoother kernel first (lower degree, smaller gamma), then a smaller C. Differences
 smaller than the noise of the validation set therefore do not decide the choice.
 
-- **(a) `E5_<kernel>`:** one setting for all 45 pairs, chosen on the 10-class validation
-  accuracy (n = 5,000).
-- **(b) `E5_<kernel>_per_pair`:** every pair is chosen on its own, on the accuracy of that pair
+- **(a) One setting for all 45 pairs:** chosen on the 10-class validation accuracy (n = 5,000).
+  This model is already one of the runs of E2–E4, so it is not trained again: E5 saves the name
+  of the chosen run of each kernel in `results/chosen_svms.json`.
+- **(b) `E5_<kernel>_per_pair`:** the setting of every pair is chosen on its own, on the accuracy of that pair
   on the validation images of its two classes (n = 1,000). E2–E4 save this accuracy as
   `pair_val` in `metrics.json`.
 
 If a chosen value is the smallest or largest value of its grid, E5 prints a `NOTE` and saves it
-(`on_grid_edge` for (a), `pairs_on_grid_edge` for (b)); the weight decay run of E6 does the
+(`on_grid_edge` in `chosen_svms.json` for (a), `pairs_on_grid_edge` in `metrics.json` for (b)); the weight decay run of E6 does the
 same. E6 still takes the width with the highest validation accuracy.
 
 ## Results
@@ -171,10 +172,10 @@ For every run, in `results/runs/<run_name>/`:
 - `metrics.json`: the full config and the results: train/validation accuracy, training time,
   prediction time on the validation set, device; for the SVM also the number of support
   vectors (summed over the 45 pairs, and unique training images), the largest KKT gap, the
-  number of pairs that did not converge and `converged`. For the final models (E5, E6) also
+  number of pairs that did not converge and `converged`. For E2–E6 also
   test accuracy, test prediction time, per-class accuracy and confusion matrix. E1 also has
   the `SVC` results and the comparison.
-- `test_predictions.npy` (E5, E6): the predicted label of each of the 10,000 test images
+- `test_predictions.npy` (E2–E6): the predicted label of each of the 10,000 test images
 - `history.csv` (E6): loss and accuracy per epoch, as in assignment 1
 - `pairs/` (E5 only, gitignored): the 45 trained pairs, support vectors as uint8. E2–E4
   delete theirs when they are finished.
@@ -187,7 +188,8 @@ the figures of `figures.py` in `results/figures/`:
   illustration: small SVMs trained on 150 airplane and frog training images reduced to 2 PCA
   components, not the models of E1–E5
 - `rbf_heatmap.png`: validation accuracy of E3 over C and gamma
-- `confusion_matrix_best_svm.png`, `examples_best_svm.png`: the E5 SVM with the highest
+- `confusion_matrix_best_svm.png`, `examples_best_svm.png`: the final SVM (the chosen runs of
+  E2–E4 and the E5 models) with the highest
   validation accuracy: its test confusion matrix and 5 correct and 5 wrong test images
-- `test_accuracy.png`: test accuracy of E5, E6, the E1 MLPs of assignment 1 and the interim baselines
-- `training_time.png`: training time of the E5 and E6 models
+- `test_accuracy.png`: test accuracy of the final SVMs, E6, the E1 MLPs of assignment 1 and the interim baselines
+- `training_time.png`: training time of the final SVMs and the E6 models

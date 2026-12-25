@@ -43,11 +43,11 @@ for hidden in [128, 256, 512, 1024]:
     E6.append({"name": f"E6_mlp_hinge_h{hidden}", "hidden": hidden,
                "e1_run": f"E1_mlp_h{hidden}"})
 
-# E5 is chosen from E2-E4 (two models per kernel, see s5_entries), and E6 gets one more
+# E5 is chosen from E2-E4 (one model per kernel, see s5_entries), and E6 gets one more
 # run with weight decay
 EXPERIMENTS = {"E1": E1, "E2": E2, "E3": E3, "E4": E4, "E5": [], "E6": E6}
 GRIDS = {"E2": ["C"], "E3": ["C", "gamma_factor"], "E4": ["C", "degree"], "E6": ["hidden"]}
-# For the one-standard-error rule of E5: the settings from simplest to most complex, compared
+# For the one-standard-error rule: the settings from simplest to most complex, compared
 # in this order. A smoother kernel (lower degree, smaller gamma) comes first, then a smaller C.
 SIMPLICITY = {"linear": ["C"], "rbf": ["gamma_factor", "C"], "poly": ["degree", "C"]}
 SETTINGS = ["kernel", "C", "gamma_factor", "gamma", "degree", "coef0"]
@@ -113,26 +113,27 @@ def copy_settings(config):
 
 
 def s5_entries(out_dir):
+    # Chooses the final SVMs from the validation accuracies of E2-E4
+    chosen = {}
     entries = []
     for exp in ["E2", "E3", "E4"]:
         runs = load_runs(out_dir, exp)
         kernel = runs[0]["config"]["kernel"]
 
-        # (a) one setting for all 45 pairs, from the 10-class validation accuracy
+        # (a) one setting for all 45 pairs, from the 10-class validation accuracy. This model
+        # is already trained and tested in E2-E4, so only its name is saved
         accuracies = []
         for run in runs:
             accuracies.append(run["results"]["val_acc"])
         config, best, se = one_se_choice(runs, accuracies, runs[0]["results"]["n_val"])
-        entry = {"name": f"E5_{kernel}", "selected_from": config["name"],
-                 "best_val_acc": best, "standard_error": se,
-                 "on_grid_edge": grid_edges(exp, config)}
-        entry.update(copy_settings(config))
-        if entry["on_grid_edge"]:
-            print(f"NOTE: {entry['name']} uses {config['name']}, on the edge of the grid "
-                  f"for {', '.join(entry['on_grid_edge'])}")
-        entries.append(entry)
+        edges = grid_edges(exp, config)
+        chosen[kernel] = {"name": config["name"], "best_val_acc": best, "standard_error": se,
+                          "on_grid_edge": edges}
+        print(f"Chosen {kernel} SVM: {config['name']}")
+        if edges:
+            print(f"NOTE: {config['name']} is on the edge of the grid for {', '.join(edges)}")
 
-        # (b) every pair its own setting, from that pair's validation accuracy
+        # (b) every pair its own setting, from that pair's validation accuracy: trained in E5
         pair_settings = {}
         pairs_on_edge = []
         for p in range(10):
@@ -153,6 +154,8 @@ def s5_entries(out_dir):
             print(f"NOTE: {entry['name']}: {len(pairs_on_edge)} of 45 pairs use a setting "
                   f"on the edge of the grid")
         entries.append(entry)
+    with open(out_dir / "chosen_svms.json", "w") as f:
+        json.dump(chosen, f, indent=2)
     return entries
 
 
@@ -207,7 +210,7 @@ def run_entry(exp, entry, data, out_dir, args):
         elif args.subset:
             keep = stratified_subset(y_train, args.subset)
             x, y = x_train[keep], y_train[keep]
-        r = run_svm(config, x, y, x_val, y_val, None, None, run_dir, summary)
+        r = run_svm(config, x, y, x_val, y_val, x_test, y_test, run_dir, summary)
     elif exp == "E5":
         r = run_svm(config, x_train, y_train, x_val, y_val, x_test, y_test, run_dir, summary)
     else:

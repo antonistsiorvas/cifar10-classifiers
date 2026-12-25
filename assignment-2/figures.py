@@ -88,10 +88,21 @@ def rbf_heatmap(results_dir, out_dir):
     save(fig, out_dir, "rbf_heatmap")
 
 
+def final_svms(results_dir):
+    # For every kernel, the run of E2-E4 that experiments.py chose, and the per-pair SVMs of E5
+    with open(results_dir / "chosen_svms.json") as f:
+        chosen = json.load(f)
+    runs = []
+    for choice in chosen.values():
+        with open(results_dir / "runs" / choice["name"] / "metrics.json") as f:
+            runs.append(json.load(f))
+    return runs + load_runs(results_dir, "E5_")
+
+
 def best_svm(results_dir):
     # The final SVM with the highest validation accuracy (not test, to keep the test set unseen)
     best = None
-    for run in load_runs(results_dir, "E5_"):
+    for run in final_svms(results_dir):
         if best is None or run["results"]["val_acc"] > best["results"]["val_acc"]:
             best = run
     return best
@@ -149,7 +160,7 @@ def bar_labels(ax, bars, texts):
 
 def test_accuracy(results_dir, out_dir):
     names, accs, colors, hatches = [], [], [], []
-    for run in load_runs(results_dir, "E5_"):
+    for run in final_svms(results_dir):
         names.append(f"SVM {run['config']['kernel']} ({run['config']['name']})")
         accs.append(run["results"]["test_acc"])
         colors.append(SVM_COLOR)
@@ -192,8 +203,9 @@ def test_accuracy(results_dir, out_dir):
 
 def training_time(results_dir, out_dir):
     names, times, colors, labels = [], [], [], []
-    for prefix, color, model in [("E5_", SVM_COLOR, "SVM"), ("E6_", MLP_COLOR, "MLP hinge")]:
-        for run in load_runs(results_dir, prefix):
+    for runs, color, model in [(final_svms(results_dir), SVM_COLOR, "SVM"),
+                               (load_runs(results_dir, "E6_"), MLP_COLOR, "MLP hinge")]:
+        for run in runs:
             n_train = run["config"]["n_train"]
             names.append(f"{model} ({run['config']['name']})")
             times.append(run["results"]["train_time_s"])
