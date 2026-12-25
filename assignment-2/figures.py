@@ -7,10 +7,15 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.lines import Line2D
+from sklearn.decomposition import PCA
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
 from common.cifar10 import CLASS_NAMES, load_cifar10, to_images
+from data import train_val_split
+from svm import SVM
 
 # Test accuracy of the interim assignment on the raw pixels (interim/README.md).
 # Trained on all 50,000 training images and timed in a different run.
@@ -23,6 +28,10 @@ SVM_COLOR = "#257de0"
 MLP_COLOR = "#f47230"
 CE_COLOR = "#00b894"
 INTERIM_COLOR = "#b3b3b3"
+
+# The two classes of the decision boundary figures (airplane, frog) and the images per class
+BOUNDARY_PAIR = (0, 6)
+BOUNDARY_N = 75
 
 plt.rcParams.update({
     "font.size": 10, "text.color": TEXT, "axes.labelcolor": TEXT,
@@ -206,14 +215,116 @@ def training_time(results_dir, out_dir):
     save(fig, out_dir, "training_time")
 
 
+def boundary_points():
+    # Images of two classes as 2 numbers each: the first two PCA components of the training
+    # images of these classes, scaled to variance 1
+    p, q = BOUNDARY_PAIR
+    x_all, y_all, _, _ = load_cifar10()
+    train_idx, _ = train_val_split(y_all)
+    x, y = x_all[train_idx], y_all[train_idx]
+    mask = (y == p) | (y == q)
+    x, y = x[mask].astype(np.float32) / 255, y[mask]
+
+    pca = PCA(n_components=2, whiten=True, random_state=42)
+    points = pca.fit_transform(x).astype(np.float64)
+
+    rng = np.random.default_rng(42)
+    keep = []
+    for c in (p, q):
+        keep.extend(rng.choice(np.flatnonzero(y == c), BOUNDARY_N, replace=False))
+    return points[keep], y[keep], pca.explained_variance_ratio_.sum()
+
+
+def draw_boundary(ax, svm, X, y, title):
+    # Train our SVM on the 2D points and draw f(x) = 0 (boundary) and f(x) = -1, +1 (margins)
+    p, q = BOUNDARY_PAIR
+    pair = svm.fit_pair(X, y, p, q)
+    support_vectors = pair[2]
+    accuracy = np.mean(np.where(svm.decision(X, pair) >= 0, p, q) == y)
+
+    # f(x) on a grid of points that covers the plot
+    x1 = np.linspace(X[:, 0].min() - 0.3, X[:, 0].max() + 0.3, 300)
+    x2 = np.linspace(X[:, 1].min() - 0.3, X[:, 1].max() + 0.3, 300)
+    grid_1, grid_2 = np.meshgrid(x1, x2)
+    grid = np.column_stack([grid_1.ravel(), grid_2.ravel()])
+    f = svm.decision(grid, pair).reshape(grid_1.shape)
+
+    ax.contourf(grid_1, grid_2, f, levels=[-np.inf, 0, np.inf],
+                colors=[MLP_COLOR, SVM_COLOR], alpha=0.12)
+    ax.contour(grid_1, grid_2, f, levels=[-1, 0, 1], colors=TEXT,
+               linestyles=["dashed", "solid", "dashed"], linewidths=[1.2, 2, 1.2])
+    for c, color, marker in [(p, SVM_COLOR, "o"), (q, MLP_COLOR, "^")]:
+        ax.scatter(X[y == c, 0], X[y == c, 1], s=28, color=color, marker=marker,
+                   edgecolor="white", linewidth=0.5, zorder=3)
+    ax.scatter(support_vectors[:, 0], support_vectors[:, 1], s=75, facecolor="none",
+               edgecolor=TEXT, linewidth=0.7, zorder=4)
+    ax.set_title(f"{title}\n{len(support_vectors)} support vectors, "
+                 f"{accuracy:.0%} of the points correct", fontsize=10)
+    ax.set_xlabel("PCA component 1")
+
+
+def boundary_figure(settings, points, title, out_dir, name):
+    # One plot per setting, all on the same points
+    X, y, explained = points
+    fig, axes = plt.subplots(1, len(settings), figsize=(4.4 * len(settings), 4.6), sharey=True)
+    for ax, (label, params) in zip(axes, settings):
+        draw_boundary(ax, SVM(**params), X, y, label)
+    axes[0].set_ylabel("PCA component 2")
+
+    p, q = BOUNDARY_PAIR
+    handles = [
+        Line2D([], [], color=SVM_COLOR, marker="o", linestyle="", label=CLASS_NAMES[p]),
+        Line2D([], [], color=MLP_COLOR, marker="^", linestyle="", label=CLASS_NAMES[q]),
+        Line2D([], [], color=TEXT, marker="o", markersize=9, markerfacecolor="none",
+               linestyle="", label="support vector"),
+        Line2D([], [], color=TEXT, linewidth=2, label="decision boundary, f(x) = 0"),
+        Line2D([], [], color=TEXT, linewidth=1.2, linestyle="dashed", label="margins, f(x) = ±1"),
+    ]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=5,
+               frameon=False)
+    fig.suptitle(f"{title}\n(illustration: {len(y)} training images, 2 PCA components = "
+                 f"{explained:.0%} of the variance)", fontsize=12)
+    fig.tight_layout()
+    save(fig, out_dir, name)
+
+
+def boundary_kernels(points, out_dir):
+    # gamma = 1 / (n_features * variance), as gamma0 of the experiments
+    gamma = 1 / (2 * points[0].var())
+    settings = [
+        ("Linear, C = 1", {"kernel": "linear", "C": 1}),
+        ("Polynomial, degree 3, C = 1", {"kernel": "poly", "C": 1, "gamma": gamma, "r": 1.0, "d": 3}),
+        ("RBF, C = 1", {"kernel": "rbf", "C": 1, "gamma": gamma}),
+    ]
+    boundary_figure(settings, points, "Decision boundary of each kernel", out_dir,
+                    "boundary_kernels")
+
+
+def boundary_C(points, out_dir):
+    gamma = 1 / (2 * points[0].var())
+    settings = []
+    for C in [0.1, 1, 100]:
+        settings.append((f"RBF, C = {C:g}", {"kernel": "rbf", "C": C, "gamma": gamma}))
+    boundary_figure(settings, points, "Effect of C on the decision boundary", out_dir,
+                    "boundary_C")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Make the figures from the saved results")
     parser.add_argument("--results", default="results",
                         help="results folder inside assignment-2/, e.g. results_smoke")
+    parser.add_argument("--boundaries", action="store_true",
+                        help="make only the decision boundary figures (no results needed)")
     args = parser.parse_args()
     results_dir = HERE / args.results
     out_dir = results_dir / "figures"
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    points = boundary_points()
+    boundary_kernels(points, out_dir)
+    boundary_C(points, out_dir)
+    if args.boundaries:
+        return
 
     rbf_heatmap(results_dir, out_dir)
     confusion_matrix(results_dir, out_dir)

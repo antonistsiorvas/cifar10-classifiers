@@ -16,7 +16,7 @@ hinge loss.
 | [`mlp.py`](mlp.py) | The `MLP` (one hidden layer) and the multi-class hinge loss |
 | [`train.py`](train.py) | Training and evaluation of one run (SVM pair by pair, MLP), saving the results |
 | [`experiments.py`](experiments.py) | Experiments E1–E6 and the command line (the only entry point) |
-| [`figures.py`](figures.py) | The figures, made only from the saved results |
+| [`figures.py`](figures.py) | The figures: from the saved results, plus the decision boundaries of small 2D SVMs |
 | [`colab_experiments.ipynb`](colab_experiments.ipynb) | Runs the experiments on Google Colab (see [Running on Colab](#running-on-colab)) |
 | `results/` | Output of the experiments (see [Outputs](#outputs)) |
 
@@ -52,6 +52,7 @@ python assignment-2/experiments.py --exp all      # everything, in order E1-E6
 python assignment-2/experiments.py --exp all --smoke   # quick test, into results_smoke/
 python assignment-2/experiments.py --exp E2 --subset 10000  # E2-E4 on a 10,000-image subset
 python assignment-2/figures.py                    # figures into results/figures/
+python assignment-2/figures.py --boundaries       # only the decision boundaries (no results needed)
 ```
 
 `--smoke` uses 2,000 training images (1,000 for E2–E4) and 2 MLP epochs, and writes to
@@ -181,6 +182,10 @@ For every run, in `results/runs/<run_name>/`:
 Plus one row per run in `results/summary.csv`, with `NA` for settings that do not apply, and
 the figures of `figures.py` in `results/figures/`:
 
+- `boundary_kernels.png`, `boundary_C.png`: decision boundary, margins and support vectors of
+  our SVM for the three kernels, and for the RBF kernel with C in {0.1, 1, 100}. Only an
+  illustration: small SVMs trained on 150 airplane and frog training images reduced to 2 PCA
+  components, not the models of E1–E5
 - `rbf_heatmap.png`: validation accuracy of E3 over C and gamma
 - `confusion_matrix_best_svm.png`, `examples_best_svm.png`: the E5 SVM with the highest
   validation accuracy: its test confusion matrix and 5 correct and 5 wrong test images
