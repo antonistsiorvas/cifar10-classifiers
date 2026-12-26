@@ -27,7 +27,7 @@ to neural networks such as MLPs and CNNs, and evaluates how well each one perfor
 |---|---|
 | Interim | [Report_Interim_English.pdf](reports/Report_Interim_English.pdf) |
 | Assignment 1 | [Assignment_1_English.pdf](reports/Assignment_1_English.pdf) |
-| Assignment 2 | TBA |
+| Assignment 2 | [Assignment_2_English.pdf](reports/Assignment_2_English.pdf) |
 | Assignment 3 | TBA |
 
 ## Setup
