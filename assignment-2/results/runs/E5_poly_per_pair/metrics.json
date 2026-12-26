@@ -1,0 +1,797 @@
+{
+  "config": {
+    "experiment": "E5",
+    "model": "svm",
+    "tol": 0.001,
+    "max_iter": 200000,
+    "name": "E5_poly_per_pair",
+    "kernel": "poly",
+    "pair_settings": {
+      "0_1": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 3,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d3_C0.1"
+      },
+      "0_2": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "0_3": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "0_4": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C0.1"
+      },
+      "0_5": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "0_6": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "0_7": {
+        "kernel": "poly",
+        "C": 10,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C10"
+      },
+      "0_8": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 3,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d3_C0.1"
+      },
+      "0_9": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "1_2": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "1_3": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "1_4": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "1_5": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "1_6": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "1_7": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "1_8": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "1_9": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C0.1"
+      },
+      "2_3": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C0.1"
+      },
+      "2_4": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "2_5": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "2_6": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "2_7": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 3,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d3_C0.1"
+      },
+      "2_8": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 3,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d3_C0.1"
+      },
+      "2_9": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "3_4": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "3_5": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C0.1"
+      },
+      "3_6": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "3_7": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C0.1"
+      },
+      "3_8": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "3_9": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "4_5": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "4_6": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "4_7": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 3,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d3_C0.1"
+      },
+      "4_8": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "4_9": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "5_6": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "5_7": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "5_8": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 3,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d3_C0.1"
+      },
+      "5_9": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "6_7": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "6_8": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "6_9": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 3,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d3_C0.1"
+      },
+      "7_8": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C0.1"
+      },
+      "7_9": {
+        "kernel": "poly",
+        "C": 1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 2,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d2_C1"
+      },
+      "8_9": {
+        "kernel": "poly",
+        "C": 0.1,
+        "gamma_factor": 1.0,
+        "gamma": 0.005139630480322833,
+        "degree": 3,
+        "coef0": 1.0,
+        "selected_from": "E4_poly_d3_C0.1"
+      }
+    },
+    "pairs_on_grid_edge": [
+      "0_1",
+      "0_2",
+      "0_3",
+      "0_4",
+      "0_5",
+      "0_6",
+      "0_7",
+      "0_8",
+      "0_9",
+      "1_2",
+      "1_3",
+      "1_4",
+      "1_5",
+      "1_6",
+      "1_7",
+      "1_8",
+      "1_9",
+      "2_3",
+      "2_4",
+      "2_5",
+      "2_6",
+      "2_7",
+      "2_8",
+      "2_9",
+      "3_4",
+      "3_5",
+      "3_6",
+      "3_7",
+      "3_8",
+      "3_9",
+      "4_5",
+      "4_6",
+      "4_7",
+      "4_8",
+      "4_9",
+      "5_6",
+      "5_7",
+      "5_8",
+      "5_9",
+      "6_7",
+      "6_8",
+      "6_9",
+      "7_8",
+      "7_9",
+      "8_9"
+    ],
+    "n_features": 3072,
+    "n_train": 45000
+  },
+  "results": {
+    "train_time_s": 601.8262319999922,
+    "n_sv": 167904,
+    "n_sv_unique": 38768,
+    "max_kkt_gap": 0.27765260981997386,
+    "n_pairs_not_converged": 19,
+    "converged": false,
+    "pair_val": {
+      "0_1": {
+        "acc": 0.89,
+        "n": 1000
+      },
+      "0_2": {
+        "acc": 0.851,
+        "n": 1000
+      },
+      "0_3": {
+        "acc": 0.885,
+        "n": 1000
+      },
+      "0_4": {
+        "acc": 0.87,
+        "n": 1000
+      },
+      "0_5": {
+        "acc": 0.892,
+        "n": 1000
+      },
+      "0_6": {
+        "acc": 0.919,
+        "n": 1000
+      },
+      "0_7": {
+        "acc": 0.891,
+        "n": 1000
+      },
+      "0_8": {
+        "acc": 0.823,
+        "n": 1000
+      },
+      "0_9": {
+        "acc": 0.864,
+        "n": 1000
+      },
+      "1_2": {
+        "acc": 0.904,
+        "n": 1000
+      },
+      "1_3": {
+        "acc": 0.905,
+        "n": 1000
+      },
+      "1_4": {
+        "acc": 0.924,
+        "n": 1000
+      },
+      "1_5": {
+        "acc": 0.916,
+        "n": 1000
+      },
+      "1_6": {
+        "acc": 0.924,
+        "n": 1000
+      },
+      "1_7": {
+        "acc": 0.922,
+        "n": 1000
+      },
+      "1_8": {
+        "acc": 0.864,
+        "n": 1000
+      },
+      "1_9": {
+        "acc": 0.777,
+        "n": 1000
+      },
+      "2_3": {
+        "acc": 0.749,
+        "n": 1000
+      },
+      "2_4": {
+        "acc": 0.719,
+        "n": 1000
+      },
+      "2_5": {
+        "acc": 0.752,
+        "n": 1000
+      },
+      "2_6": {
+        "acc": 0.788,
+        "n": 1000
+      },
+      "2_7": {
+        "acc": 0.833,
+        "n": 1000
+      },
+      "2_8": {
+        "acc": 0.919,
+        "n": 1000
+      },
+      "2_9": {
+        "acc": 0.894,
+        "n": 1000
+      },
+      "3_4": {
+        "acc": 0.801,
+        "n": 1000
+      },
+      "3_5": {
+        "acc": 0.636,
+        "n": 1000
+      },
+      "3_6": {
+        "acc": 0.757,
+        "n": 1000
+      },
+      "3_7": {
+        "acc": 0.83,
+        "n": 1000
+      },
+      "3_8": {
+        "acc": 0.91,
+        "n": 1000
+      },
+      "3_9": {
+        "acc": 0.879,
+        "n": 1000
+      },
+      "4_5": {
+        "acc": 0.799,
+        "n": 1000
+      },
+      "4_6": {
+        "acc": 0.773,
+        "n": 1000
+      },
+      "4_7": {
+        "acc": 0.831,
+        "n": 1000
+      },
+      "4_8": {
+        "acc": 0.908,
+        "n": 1000
+      },
+      "4_9": {
+        "acc": 0.912,
+        "n": 1000
+      },
+      "5_6": {
+        "acc": 0.806,
+        "n": 1000
+      },
+      "5_7": {
+        "acc": 0.815,
+        "n": 1000
+      },
+      "5_8": {
+        "acc": 0.926,
+        "n": 1000
+      },
+      "5_9": {
+        "acc": 0.895,
+        "n": 1000
+      },
+      "6_7": {
+        "acc": 0.873,
+        "n": 1000
+      },
+      "6_8": {
+        "acc": 0.937,
+        "n": 1000
+      },
+      "6_9": {
+        "acc": 0.907,
+        "n": 1000
+      },
+      "7_8": {
+        "acc": 0.921,
+        "n": 1000
+      },
+      "7_9": {
+        "acc": 0.881,
+        "n": 1000
+      },
+      "8_9": {
+        "acc": 0.868,
+        "n": 1000
+      }
+    },
+    "n_val": 5000,
+    "predict_time_s": 62.566000399994664,
+    "val_acc": 0.5196,
+    "train_acc": 0.6646222222222222,
+    "test_predict_time_s": 123.34778599999845,
+    "test_acc": 0.5136,
+    "per_class_acc": [
+      0.569,
+      0.581,
+      0.405,
+      0.362,
+      0.438,
+      0.401,
+      0.616,
+      0.536,
+      0.675,
+      0.553
+    ],
+    "confusion_matrix": [
+      [
+        569,
+        24,
+        67,
+        29,
+        29,
+        17,
+        27,
+        27,
+        156,
+        55
+      ],
+      [
+        31,
+        581,
+        24,
+        24,
+        19,
+        24,
+        30,
+        24,
+        71,
+        172
+      ],
+      [
+        82,
+        18,
+        405,
+        89,
+        132,
+        66,
+        119,
+        51,
+        25,
+        13
+      ],
+      [
+        26,
+        24,
+        108,
+        362,
+        73,
+        168,
+        137,
+        41,
+        25,
+        36
+      ],
+      [
+        46,
+        13,
+        152,
+        60,
+        438,
+        54,
+        134,
+        65,
+        24,
+        14
+      ],
+      [
+        25,
+        10,
+        92,
+        199,
+        85,
+        401,
+        87,
+        54,
+        23,
+        24
+      ],
+      [
+        14,
+        20,
+        76,
+        79,
+        115,
+        42,
+        616,
+        19,
+        12,
+        7
+      ],
+      [
+        36,
+        16,
+        57,
+        88,
+        100,
+        77,
+        29,
+        536,
+        21,
+        40
+      ],
+      [
+        90,
+        55,
+        21,
+        23,
+        27,
+        26,
+        8,
+        11,
+        675,
+        64
+      ],
+      [
+        53,
+        166,
+        14,
+        37,
+        26,
+        19,
+        34,
+        36,
+        62,
+        553
+      ]
+    ],
+    "device": "cpu"
+  }
+}

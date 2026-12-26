@@ -26,8 +26,7 @@ hinge loss.
   (stratified, seed 42) into **45,000 train / 5,000 validation**, with exactly the same indices
   as in [assignment 1](../assignment-1/). Settings are chosen on validation only; the accuracy on
   the 10,000 test images is reported for every run of E2–E6 but never used to choose.
-- **Features:** the raw pixels / 255 (3,072 features, float32). No PCA: the E1 timing shows
-  that training is fast enough on the raw pixels.
+- **Features:** the raw pixels / 255 (3,072 features, float32). No PCA.
 - **gamma0** = 1 / (n_features × variance of the training features) = 5.140e-03, the
   `gamma="scale"` of scikit-learn. All RBF and polynomial gammas are multiples of it.
 - **SVM:** SMO with tol 1e-3 and at most 200,000 iterations per pair; 45 one-vs-one pairs,
@@ -131,9 +130,76 @@ training images; f(x) differs by at most 6.2e-4 (validation) and 8.7e-4 (train).
 is 1.0014e-3, so SMO converged. `SVC` was run with its default 200 MB kernel cache, smaller
 than this kernel matrix (324 MB in float32).
 
-### E2–E5
+### E2–E5: the SVM on all 10 classes
 
-Not run yet: the tables are filled in from `results/summary.csv`.
+45,000 training images, run locally on a 12-core CPU. Bold: the setting chosen for each kernel
+with the one-standard-error rule. Training time is the sum over the 45 pairs (kernel matrix +
+SMO), prediction time is for the 10,000 test images, and support vectors are the unique
+training images that are a support vector of at least one pair.
+
+Pairs that are not converged were stopped by the limit of 200,000 iterations. Where the KKT gap
+is large (above 1), the accuracy is that of an unfinished SVM and does not show the effect of C.
+
+**E2, linear kernel**
+
+| C | Train | Validation | Test | Training time | Prediction time | Support vectors | Pairs converged | Largest KKT gap |
+|---|---|---|---|---|---|---|---|---|
+| **0.01** | 47.13% | **42.06%** | 42.31% | 335 s | 152 s | 40,799 | 45 of 45 | 1.8e-03 |
+| 0.1 | 52.02% | 40.62% | 40.74% | 874 s | 120 s | 40,004 | 7 of 45 | 2.4e-02 |
+| 1 | 43.16% | 33.50% | 33.32% | 868 s | 125 s | 39,078 | 0 of 45 | 6.1e+00 |
+| 10 | 29.84% | 25.92% | 26.21% | 820 s | 103 s | 34,289 | 0 of 45 | 5.6e+00 |
+
+**E3, RBF kernel**
+
+| C | gamma / gamma0 | Train | Validation | Test | Training time | Prediction time | Support vectors | Pairs converged | Largest KKT gap |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.1 | 0.25 | 41.80% | 41.26% | 41.37% | 175 s | 218 s | 43,183 | 45 of 45 | 9.9e-04 |
+| 0.1 | 1 | 47.43% | 44.64% | 45.35% | 177 s | 203 s | 42,388 | 45 of 45 | 1.0e-03 |
+| 0.1 | 4 | 39.17% | 33.62% | 33.79% | 181 s | 286 s | 43,838 | 45 of 45 | 1.0e-03 |
+| 1 | 0.25 | 52.71% | 48.14% | 48.61% | 184 s | 171 s | 40,533 | 45 of 45 | 1.0e-03 |
+| 1 | 1 | 70.06% | 53.32% | 53.93% | 202 s | 172 s | 40,084 | 45 of 45 | 1.0e-03 |
+| 1 | 4 | 94.90% | 51.34% | 51.80% | 202 s | 267 s | 43,163 | 45 of 45 | 1.0e-03 |
+| 10 | 0.25 | 71.86% | 53.60% | 53.59% | 263 s | 147 s | 38,625 | 45 of 45 | 1.4e-03 |
+| **10** | **1** | 98.02% | **55.64%** | 56.47% | 263 s | 174 s | 40,953 | 45 of 45 | 1.5e-03 |
+| 10 | 4 | 100.00% | 53.44% | 53.40% | 215 s | 277 s | 43,888 | 45 of 45 | 1.0e-03 |
+| 100 | 0.25 | 96.78% | 53.76% | 53.97% | 549 s | 143 s | 38,711 | 18 of 45 | 7.6e-03 |
+| 100 | 1 | 100.00% | 55.08% | 55.64% | 288 s | 174 s | 41,049 | 43 of 45 | 4.0e-03 |
+| 100 | 4 | 100.00% | 53.38% | 53.31% | 215 s | 276 s | 43,883 | 45 of 45 | 1.0e-03 |
+
+**E4, polynomial kernel**
+
+| Degree | C | Train | Validation | Test | Training time | Prediction time | Support vectors | Pairs converged | Largest KKT gap |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 0.1 | 53.28% | 48.26% | 48.35% | 214 s | 136 s | 39,981 | 44 of 45 | 2.2e-03 |
+| 2 | 1 | 69.99% | 51.42% | 51.56% | 649 s | 118 s | 38,226 | 25 of 45 | 5.6e-03 |
+| 2 | 10 | 90.98% | 50.14% | 50.27% | 916 s | 119 s | 39,446 | 0 of 45 | 2.7e+00 |
+| **3** | **0.1** | 73.68% | **53.00%** | 52.65% | 754 s | 140 s | 38,239 | 14 of 45 | 5.6e-02 |
+| 3 | 1 | 87.97% | 49.54% | 49.44% | 834 s | 144 s | 39,676 | 0 of 45 | 9.3e+00 |
+| 3 | 10 | 78.43% | 46.86% | 47.25% | 841 s | 146 s | 39,960 | 0 of 45 | 5.1e+00 |
+
+**E5, one setting for all pairs against one setting per pair**
+
+| Kernel | Setting | Train | Validation | Test | Training time | Prediction time | Support vectors | Pairs converged | Largest KKT gap |
+|---|---|---|---|---|---|---|---|---|---|
+| Linear | one (`E2_linear_C0.01`) | 47.13% | 42.06% | 42.31% | 335 s | 152 s | 40,799 | 45 of 45 | 1.8e-03 |
+| Linear | per pair | 47.13% | 42.06% | 42.31% | 209 s | 128 s | 40,799 | 45 of 45 | 1.8e-03 |
+| RBF | one (`E3_rbf_C10_g1`) | 98.02% | 55.64% | 56.47% | 263 s | 174 s | 40,953 | 45 of 45 | 1.5e-03 |
+| RBF | per pair | 79.56% | 55.70% | 54.70% | 284 s | 156 s | 40,061 | 43 of 45 | 4.0e-03 |
+| Polynomial | one (`E4_poly_d3_C0.1`) | 73.68% | 53.00% | 52.65% | 754 s | 140 s | 38,239 | 14 of 45 | 5.6e-02 |
+| Polynomial | per pair | 66.46% | 51.96% | 51.36% | 602 s | 123 s | 38,768 | 26 of 45 | 2.8e-01 |
+
+- The best SVM on the test set is the RBF kernel with C = 10 and gamma = gamma0. It converged, and
+  its C and gamma are inside the grid.
+- For the linear and the polynomial kernel the chosen C is the smallest one tried, so a smaller
+  C might do better. The chosen polynomial model did not fully converge.
+- Per pair, the linear kernel gets C = 0.01 for all 45 pairs, so it is the same model as in E2.
+  Its training time was 209 s instead of 335 s: times differ this much between runs on the same
+  computer, so small differences in training time mean nothing.
+- One setting per pair did not help: RBF has almost the same validation accuracy (55.70% against
+  55.64%, 3 images) but a lower test accuracy (54.70% against 56.47%), and the polynomial is
+  lower on both.
+- `confusion_matrix_best_svm.png` and `examples_best_svm.png` show `E3_rbf_C10_g1`: on validation
+  it is within one standard error (0.70%) of `E5_rbf_per_pair`, and it is simpler.
 
 ### E6: MLP with the hinge loss
 
@@ -188,8 +254,9 @@ the figures of `figures.py` in `results/figures/`:
   illustration: small SVMs trained on 150 airplane and frog training images reduced to 2 PCA
   components, not the models of E1–E5
 - `rbf_heatmap.png`: validation accuracy of E3 over C and gamma
-- `confusion_matrix_best_svm.png`, `examples_best_svm.png`: the final SVM (the chosen runs of
-  E2–E4 and the E5 models) with the highest
-  validation accuracy: its test confusion matrix and 5 correct and 5 wrong test images
+- `confusion_matrix_best_svm.png`, `examples_best_svm.png`: test confusion matrix and 5 correct
+  and 5 wrong test images of the best final SVM. The final SVMs are the chosen runs of E2–E4 and
+  the E5 models; the best is the one with the highest validation accuracy, but an SVM with one
+  setting for all pairs is preferred to one of E5 if it is within one standard error
 - `test_accuracy.png`: test accuracy of the final SVMs, E6, the E1 MLPs of assignment 1 and the interim baselines
 - `training_time.png`: training time of the final SVMs and the E6 models

@@ -1,0 +1,25 @@
+{
+  "linear": {
+    "name": "E2_linear_C0.01",
+    "best_val_acc": 0.4206,
+    "standard_error": 0.0069813414183808545,
+    "on_grid_edge": [
+      "C"
+    ]
+  },
+  "rbf": {
+    "name": "E3_rbf_C10_g1",
+    "best_val_acc": 0.5564,
+    "standard_error": 0.007025938229161996,
+    "on_grid_edge": []
+  },
+  "poly": {
+    "name": "E4_poly_d3_C0.1",
+    "best_val_acc": 0.53,
+    "standard_error": 0.007058328414008518,
+    "on_grid_edge": [
+      "C",
+      "degree"
+    ]
+  }
+}

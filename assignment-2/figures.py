@@ -100,12 +100,17 @@ def final_svms(results_dir):
 
 
 def best_svm(results_dir):
-    # The final SVM with the highest validation accuracy (not test, to keep the test set unseen)
-    best = None
-    for run in final_svms(results_dir):
-        if best is None or run["results"]["val_acc"] > best["results"]["val_acc"]:
-            best = run
-    return best
+    # The final SVM with the highest validation accuracy (not test, to keep the test set unseen).
+    # If it has one setting per pair (E5), an SVM with one setting for all pairs is simpler, so
+    # we take the best of those when it is within one standard error, as in experiments.py.
+    def val_acc(run):
+        return run["results"]["val_acc"]
+
+    runs = final_svms(results_dir)
+    best = max(runs, key=val_acc)
+    simple = max((run for run in runs if run["config"]["experiment"] != "E5"), key=val_acc)
+    standard_error = np.sqrt(val_acc(best) * (1 - val_acc(best)) / best["results"]["n_val"])
+    return simple if val_acc(simple) >= val_acc(best) - standard_error else best
 
 
 def confusion_matrix(results_dir, out_dir):
